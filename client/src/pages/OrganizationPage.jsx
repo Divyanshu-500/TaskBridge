@@ -30,29 +30,54 @@ export default function OrganizationPage() {
     }
   }, [organization]);
 
+  // const handleSave = async (e) => {
+  //   e.preventDefault();
+  //   setSaving(true);
+  //   try {
+  //     const { data } = await organizationAPI.update({
+  //       name: form.name,
+  //       branding: form.branding,
+  //       settings: form.settings,
+  //     });
+  //     if (data.success) {
+  //       updateOrganization(data.organization);
+  //       // Apply new branding
+  //       const root = document.documentElement;
+  //       root.style.setProperty('--color-primary', form.branding.primaryColor);
+  //       root.style.setProperty('--color-secondary', form.branding.secondaryColor);
+  //       toast.success('Organization settings saved!');
+  //     }
+  //   } catch (err) {
+  //     toast.error(err.response?.data?.message || 'Failed to save settings');
+  //   } finally {
+  //     setSaving(false);
+  //   }
+  // };
   const handleSave = async (e) => {
-    e.preventDefault();
-    setSaving(true);
-    try {
-      const { data } = await organizationAPI.update({
-        name: form.name,
-        branding: form.branding,
-        settings: form.settings,
-      });
-      if (data.success) {
-        updateOrganization(data.organization);
-        // Apply new branding
-        const root = document.documentElement;
-        root.style.setProperty('--color-primary', form.branding.primaryColor);
-        root.style.setProperty('--color-secondary', form.branding.secondaryColor);
-        toast.success('Organization settings saved!');
-      }
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Failed to save settings');
-    } finally {
-      setSaving(false);
-    }
-  };
+  e.preventDefault();
+  setSaving(true);
+
+  try {
+    const { data } = await organizationAPI.update({
+      name: form.name,
+      branding: form.branding,
+      settings: form.settings,
+    });
+
+    updateOrganization(data.organization || data);
+
+    const root = document.documentElement;
+    root.style.setProperty('--color-primary', form.branding.primaryColor);
+    root.style.setProperty('--color-secondary', form.branding.secondaryColor);
+
+    toast.success("Organization settings saved!");
+
+  } catch (err) {
+    toast.error(err.response?.data?.message || "Failed to save settings");
+  } finally {
+    setSaving(false);
+  }
+};
 
   return (
     <div className="max-w-2xl space-y-6">
